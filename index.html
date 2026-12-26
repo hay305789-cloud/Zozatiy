@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عيد ميلاد شذوذتي</title>
+  <style>
+    :root {
+      --burgundy: #58111a;
+      --burgundy-light: #7b1d2a;
+      --grey-bg: #26262a;
+      --text-light: #f2f2f5;
+      --text-muted: #c8c8d0;
+      --accent: #a63a49;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--grey-bg) 0%, #1c1c20 55%, #3a0d14 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+    }
+
+    .scene {
+      display: none;
+      min-height: 100vh;
+      padding: 24px 16px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .scene.active {
+      display: flex;
+    }
+
+    .card {
+      background: rgba(50, 50, 56, 0.92);
+      border: 1px solid rgba(166, 58, 73, 0.45);
+      border-radius: 20px;
+      padding: 22px 18px;
+      max-width: 440px;
+      width: 100%;
+    }
+
+    h1, h2 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .btn {
+      margin-top: 14px;
+      background: linear-gradient(135deg, var(--burgundy-light), var(--burgundy));
+      color: #fff;
+      border: 0;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--accent);
+      background: #1f1f24;
+      color: #fff;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .error {
+      color: #ff8596;
+      min-height: 20px;
+      margin-top: 6px;
+      font-size: 0.9rem;
+    }
+
+    .envelope {
+      background: var(--burgundy);
+      border: 2px solid #9e3d4c;
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+
+    .date-badge {
+      display: inline-block;
+      background: var(--grey-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .disc {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #323238 18%, #111 20%, #2a2a2e 45%, #58111a 47%, #1a1a1d 70%);
+      border: 4px solid #7b1d2a;
+      margin: 16px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .disc.spinning {
+      animation: spin 5s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .media-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .media-item {
+      background: #1f1f24;
+      padding: 8px;
+      border-radius: 14px;
+    }
+
+    .media-item img,
+    .media-item video {
+      width: 100%;
+      border-radius: 10px;
+      max-height: 440px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .phrase {
+      margin: 18px 0 6px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #ffccd3;
+    }
+
+    .cake-box {
+      margin: 18px auto;
+      width: 190px;
+    }
+
+    .candles {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 4px;
+    }
+
+    .candle {
+      width: 12px;
+      height: 36px;
+      background: #e8e8ee;
+      border-radius: 6px;
+      position: relative;
+    }
+
+    .flame {
+      width: 13px;
+      height: 20px;
+      background: radial-gradient(circle, #fff3a1, #ff9900, #ff4500);
+      border-radius: 50%;
+      position: absolute;
+      top: -20px;
+      left: -0.5px;
+    }
+
+    .flame.off {
+      display: none;
+    }
+
+    .cake-top {
+      height: 36px;
+      background: #f2d7dc;
+      border-radius: 12px 12px 4px 4px;
+    }
+
+    .cake-mid {
+      height: 44px;
+      background: var(--burgundy);
+    }
+
+    .cake-bot {
+      height: 48px;
+      background: #44444c;
+      border-radius: 4px 4px 12px 12px;
+    }
+
+    .final-msg,
+    .secret-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .final-msg {
+      background: rgba(88, 17, 26, 0.7);
+      border: 1px solid #a63a49;
+      font-weight: 800;
+    }
+
+    .secret-box {
+      background: rgba(25, 25, 30, 0.92);
+      border: 1px dashed var(--accent);
+    }
+
+    .msg-text {
+      text-align: right;
+      white-space: pre-line;
+      line-height: 1.9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. شاشة القفل -->
+  <section class="scene active" id="scene1">
+    <div class="card">
+      <h1>🔒 مفاجأة خاصة</h1>
+      <p>اكتبي الباسورد عشان تفتحي (التاريخ: 28/12)</p>
+      <input type="password" id="passInput" placeholder="مثلاً: 2812" />
+      <div class="error" id="passErr"></div>
+      <button class="btn" id="unlockBtn">افتحي</button>
+    </div>
+  </section>
+
+  <!-- 2. الظرف -->
+  <section class="scene" id="scene2">
+    <div class="card">
+      <div class="date-badge">28/12/2007</div>
+      <h2>عندك ظرف مستنيكي 💌</h2>
+      <div class="envelope" id="openEnv">
+        <div style="font-size: 2.4rem;">🐱✉️</div>
+        <p style="color: #fff; font-weight: 700; margin-top: 8px;">دوسي هنا عشان تفتحي الرسالة</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. الرسالة الأساسية -->
+  <section class="scene" id="scene3">
+    <div class="card">
+      <h2>Happy Birthday 🤍</h2>
+      <div class="msg-text">شذوذتي حبيبتي كل سنه وانتي طيبه يا حبيبتي 
+عارفه انك مش بتهتمي ب اعياد الميلاد بس اظن ان دا هيبقي احلي عيد ميلاد يعدي عليكي علشان عرفتينا 😂😘
+سورييي المهم نرجع لكلامنا بصي مش بعرف اقول كلام حلو كتير بس بجد بحمد ربنا أنه حكم في طريقي واني عرفتك طول عمري بحاول اخلي علاقاتي ب الناس سطحيه الا انتي عايزة اتعمق ف صحوبيتنا وناخد ع بعض ارتحت ليكي بجد اووي وحسيت انك شبهي ف كل حاجه تفكير وروح ودم كل حاجه مع اننا لسه عارفين بعض مش من كتير بس لما ربنا يريد خلنا نتقابل لسبب وان شاء الله يكون سبب خير ي حبيبتي ويجعلنا معمرين مع بعض كل ويجعل حياتك كلها خير وتكوين بصحه وسعاده واعلي المراتب دايما ي شذوذتي love you 🫂💗</div>
+      <button class="btn" data-next="scene4">كمّلي 🎶</button>
+    </div>
+  </section>
+
+  <!-- 4. أغنيتنا -->
+  <section class="scene" id="scene4">
+    <div class="card">
+      <h2>أغنيتنا 🎵</h2>
+      <div class="disc" id="disc">أغنيتنا</div>
+      <p>حسين الجسمي — Donia We Nas We Haya</p>
+      <audio id="bgSong" src="song.mp3.mp3" loop preload="metadata"></audio>
+      <button class="btn" id="songBtn">تشغيل / إيقاف</button>
+      <button class="btn" data-next="scene5">الذكريات 📸</button>
+    </div>
+  </section>
+
+  <!-- 5. الصور والفيديوهات بالترتيب -->
+  <section class="scene" id="scene5">
+    <div class="card">
+      <h2>ذكرياتنا 🖤</h2>
+      <div class="media-grid">
+        <div class="media-item">
+          <img src="IMG-20261221-WA0032.jpg" alt="أول صورة" />
+        </div>
+        <div class="media-item">
+          <img src="IMG-20261221-WA0047.jpg" alt="تاني صورة" />
+        </div>
+        <div class="media-item">
+          <video src="video1.mp4.mp4" controls playsinline></video>
+        </div>
+
+        <div class="phrase">العمر كله سوا 🤍</div>
+
+        <div class="media-item">
+          <img src="IMG-20261222-WA0002.jpg" alt="تالت صورة" />
+        </div>
+        <div class="media-item">
+          <video src="video2.mp4.mp4" controls playsinline></video>
+        </div>
+      </div>
+      <button class="btn" data-next="scene6">فيه سر هنا 🤫</button>
+    </div>
+  </section>
+
+  <!-- 6. السيكرت ماسج -->
+  <section class="scene" id="scene6">
+    <div class="card">
+      <h2>Secret Message 🤫</h2>
+      <button class="btn" id="showSecret">اظهري السيكرت ماسج</button>
+      <div class="secret-box" id="secretBox">
+        <div class="msg-text">في ناس بتعدي عادي وناس بتسيب اثر  وانتي من الناس الي عمرها م هتعدي عادي وهتسيب كل حاجه حلو مش متخيله اني قدرت الاقي صحبه فاهماني ومتفقين 
+خلاص مش عايزة احسدنا 😂 
+دا ميمنعش اني هقرفك 🙄😂🫂</div>
+      </div>
+      <button class="btn" data-next="scene7">يلا نطفي الشمع 🎂</button>
+    </div>
+  </section>
+
+  <!-- 7. التورتة والشموع -->
+  <section class="scene" id="scene7">
+    <div class="card">
+      <h2>اتمني أمنية واطفي الشمع 🎂</h2>
+      <div class="cake-box">
+        <div class="candles">
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-mid"></div>
+        <div class="cake-bot"></div>
+      </div>
+      <button class="btn" id="blowBtn">اطفي الشمع 💨</button>
+      <div class="final-msg" id="finalMsg">
+        يور فريند سو لف يو اند شي سو هابي كوز شي نو يو 💗🫂
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function goScene(id) {
+      document.querySelectorAll(".scene").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-next]").forEach(btn => {
+      btn.addEventListener("click", () => goScene(btn.dataset.next));
+    });
+
+    document.getElementById("openEnv").addEventListener("click", () => goScene("scene3"));
+
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      const val = document.getElementById("passInput").value.trim();
+      if (["2812", "28/12", "28122007"].includes(val)) {
+        goScene("scene2");
+      } else {
+        document.getElementById("passErr").textContent = "جربي تاني (2812)";
+      }
+    });
+
+    document.getElementById("songBtn").addEventListener("click", () => {
+      const audio = document.getElementById("bgSong");
+      const disc = document.getElementById("disc");
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        disc.classList.add("spinning");
+      } else {
+        audio.pause();
+        disc.classList.remove("spinning");
+      }
+    });
+
+    document.getElementById("showSecret").addEventListener("click", () => {
+      document.getElementById("secretBox").style.display = "block";
+    });
+
+    document.getElementById("blowBtn").addEventListener("click", () => {
+      document.querySelectorAll(".flame").forEach(f => f.classList.add("off"));
+      document.getElementById("finalMsg").style.display = "block";
+    });
+  </script>
+</body>
+</html>
